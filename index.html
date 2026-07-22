@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ember Slice — artisan wood-fired pizza, fast delivery in New York.">
+  <title>Ember Slice | Artisan Pizza & Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#home" class="logo">
+        <span class="logo__mark">ES</span>
+        <span class="logo__text">Ember Slice</span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#menu" class="nav__link">Menu</a>
+        <a href="#delivery" class="nav__link">Delivery</a>
+        <a href="#about" class="nav__link">About</a>
+        <a href="#reviews" class="nav__link">Reviews</a>
+        <a href="#contact" class="nav__link">Contact</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="btn btn--ghost cart-toggle" id="cartToggle" aria-label="Open cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button class="btn btn--primary" data-scroll="#menu">Order Now</button>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="eyebrow">Wood-fired · New York</p>
+          <h1 class="hero__title">Pizza crafted with fire, delivered with care.</h1>
+          <p class="hero__text">Slow-fermented dough, seasonal toppings, and a blistered crust — straight from our oven to your door in under 40 minutes.</p>
+          <div class="hero__cta">
+            <button class="btn btn--primary btn--lg" data-scroll="#menu">Browse Menu</button>
+            <button class="btn btn--outline btn--lg" data-scroll="#delivery">Check Delivery</button>
+          </div>
+          <div class="hero__stats">
+            <div><strong>4.9</strong><span>Average rating</span></div>
+            <div><strong>35 min</strong><span>Avg. delivery</span></div>
+            <div><strong>100%</strong><span>Fresh daily</span></div>
+          </div>
+        </div>
+        <div class="hero__visual">
+            <div class="hero__image">
+              <img src="images/hero-image.jpg" alt="pizza-pepperoni">
+            </div>
+          <div class="hero__card">
+            <span class="hero__card-label">Tonight's pick</span>
+            <strong>Spicy Pepperoni</strong>
+            <p>Cup pepperoni, mozzarella, chili honey, oregano.</p>
+            <span class="hero__card-price">$20</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section__header">
+          <p class="eyebrow">Our Menu</p>
+          <h2>Simple ingredients, bold flavors.</h2>
+          <p class="section__desc">Every pizza is hand-stretched and fired at 900°F. Filter by category or search below.</p>
+        </div>
+
+        <div class="menu-controls">
+          <div class="menu-filters" id="menuFilters" role="tablist"></div>
+          <div class="menu-search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input type="search" id="menuSearch" placeholder="Search dishes..." aria-label="Search menu">
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <!-- Delivery -->
+    <section class="section section--alt" id="delivery">
+      <div class="container delivery__grid">
+        <div class="delivery__info">
+          <p class="eyebrow">Delivery</p>
+          <h2>Fast, tracked, and always hot.</h2>
+          <p>We deliver across Manhattan and parts of Brooklyn. Enter your ZIP code to see if you're in range and get an estimated time.</p>
+
+          <form class="delivery-form" id="deliveryForm">
+            <div class="form-group">
+              <label for="zipCode">ZIP Code</label>
+              <input type="text" id="zipCode" placeholder="e.g. 10001" maxlength="5" pattern="[0-9]{5}" required>
+            </div>
+            <button type="submit" class="btn btn--primary">Check Availability</button>
+          </form>
+          <div class="delivery-result" id="deliveryResult" hidden></div>
+
+          <ul class="delivery-steps">
+            <li>
+              <span class="step-num">01</span>
+              <div>
+                <strong>Order online</strong>
+                <p>Build your cart and choose delivery or pickup.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">02</span>
+              <div>
+                <strong>We fire your pizza</strong>
+                <p>Prepared fresh the moment your order is confirmed.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">03</span>
+              <div>
+                <strong>Track & enjoy</strong>
+                <p>Live updates until it arrives at your door.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="delivery__pricing">
+          <h3>Delivery Fees</h3>
+          <div class="pricing-cards">
+            <div class="pricing-card">
+              <span>Standard</span>
+              <strong>$4.99</strong>
+              <p>30–45 min</p>
+            </div>
+            <div class="pricing-card pricing-card--featured">
+              <span>Express</span>
+              <strong>$7.99</strong>
+              <p>Under 25 min</p>
+            </div>
+            <div class="pricing-card">
+              <span>Free over</span>
+              <strong>$45</strong>
+              <p>Standard delivery</p>
+            </div>
+          </div>
+          <p class="delivery-note">Open daily · 11:00 AM – 11:00 PM</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container about__grid">
+        <div class="about__visual">
+          <div class="about__frame">
+            <div class="about__pattern" aria-hidden="true"></div>
+            <div class="about__quote">
+              <p>"We believe great pizza needs time, heat, and honesty."</p>
+              <span>— Marco Ellis, Head Pizzaiolo</span>
+            </div>
+          </div>
+        </div>
+        <div class="about__content">
+          <p class="eyebrow">About Us</p>
+          <h2>Born in Brooklyn, fired in New York.</h2>
+          <p>Ember Slice started in 2018 as a small pop-up in Williamsburg. What began as weekend experiments with sourdough and local produce grew into a neighborhood favorite — and eventually, a full-service pizzeria with delivery across the city.</p>
+          <p>We source flour from upstate mills, tomatoes from Campania, and work with nearby farms for herbs and seasonal vegetables. No shortcuts, no frozen dough — just real food made by people who care.</p>
+          <div class="about__values">
+            <div class="value-card">
+              <strong>48h</strong>
+              <span>Dough fermentation</span>
+            </div>
+            <div class="value-card">
+              <strong>900°F</strong>
+              <span>Oven temperature</span>
+            </div>
+            <div class="value-card">
+              <strong>Local</strong>
+              <span>Farm partnerships</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specials -->
+    <section class="section section--dark" id="specials">
+      <div class="container">
+        <div class="section__header section__header--light">
+          <p class="eyebrow">Weekly Specials</p>
+          <h2>Limited-time favorites.</h2>
+        </div>
+        <div class="specials-grid">
+          <article class="special-card">
+            <span class="special-card__tag">Mon–Wed</span>
+            <h3>Two for Tuesday</h3>
+            <p>Any two medium pizzas for $32. Use code <code>TWO32</code> at checkout.</p>
+          </article>
+          <article class="special-card">
+            <span class="special-card__tag">All week</span>
+            <h3>Lunch Combo</h3>
+            <p>Personal pizza + side + drink for $16 between 11 AM and 3 PM.</p>
+          </article>
+          <article class="special-card">
+            <span class="special-card__tag">Weekend</span>
+            <h3>Family Feast</h3>
+            <p>Two large pizzas, garlic knots, and 2L soda — $54.99.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section__header">
+          <p class="eyebrow">Reviews</p>
+          <h2>What our neighbors say.</h2>
+        </div>
+        <div class="reviews-grid">
+          <blockquote class="review-card">
+            <div class="review-card__stars">★★★★★</div>
+            <p>"The crust is unreal — crispy outside, soft inside. Delivery was 28 minutes flat. Ember Slice is our Friday ritual now."</p>
+            <footer>
+              <strong>Jessica M.</strong>
+              <span>Upper West Side</span>
+            </footer>
+          </blockquote>
+          <blockquote class="review-card">
+            <div class="review-card__stars">★★★★★</div>
+            <p>"Minimal menu, maximum quality. The smoked burrata pizza alone is worth the order. Packaging keeps everything hot too."</p>
+            <footer>
+              <strong>David K.</strong>
+              <span>Williamsburg</span>
+            </footer>
+          </blockquote>
+          <blockquote class="review-card">
+            <div class="review-card__stars">★★★★★</div>
+            <p>"Finally a pizza place that doesn't feel like fast food. Clean flavors, fair prices, and the team is always friendly."</p>
+            <footer>
+              <strong>Priya S.</strong>
+              <span>East Village</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section--alt" id="contact">
+      <div class="container contact__grid">
+        <div class="contact__info">
+          <p class="eyebrow">Visit Us</p>
+          <h2>Find us in the heart of New York.</h2>
+          <ul class="contact-list">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div>
+                <strong>Address</strong>
+                <p>142 Mercer Street, New York, NY 10012</p>
+              </div>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <div>
+                <strong>Phone</strong>
+                <p>(212) 555-0147</p>
+              </div>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <div>
+                <strong>Hours</strong>
+                <p>Mon–Sun: 11:00 AM – 11:00 PM</p>
+              </div>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg>
+              <div>
+                <strong>Email</strong>
+                <p>hello@emberslice.com</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="contact__map">
+          <iframe
+            title="Ember Slice location on Google Maps — New York"
+            src="https://maps.google.com/maps?q=142+Mercer+Street,+New+York,+NY+10012&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#home" class="logo">
+          <span class="logo__mark">ES</span>
+          <span class="logo__text">Ember Slice</span>
+        </a>
+        <p>Artisan wood-fired pizza, made fresh daily in New York City.</p>
+      </div>
+      <div class="footer__links">
+        <h4>Explore</h4>
+        <a href="#menu">Menu</a>
+        <a href="#delivery">Delivery</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer__links">
+        <h4>Legal</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Allergen Info</a>
+      </div>
+      <div class="footer__newsletter">
+        <h4>Stay in the loop</h4>
+        <p>Get weekly specials and new menu drops.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" placeholder="Your email" required aria-label="Email for newsletter">
+          <button type="submit" class="btn btn--primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>&copy; 2026 Ember Slice. All rights reserved.</p>
+      <div class="footer__social">
+        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="#" aria-label="Twitter">Twitter</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Sidebar -->
+  <aside class="cart" id="cart" aria-hidden="true">
+    <div class="cart__overlay" id="cartOverlay"></div>
+    <div class="cart__panel">
+      <header class="cart__header">
+        <h2>Your Order</h2>
+        <button class="cart__close" id="cartClose" aria-label="Close cart">&times;</button>
+      </header>
+
+      <div class="cart__body">
+        <div class="cart__empty" id="cartEmpty">
+          <p>Your cart is empty.</p>
+          <button class="btn btn--outline" data-scroll="#menu" id="cartBrowseBtn">Browse Menu</button>
+        </div>
+        <ul class="cart__items" id="cartItems"></ul>
+
+        <div class="cart__delivery" id="cartDeliverySection" hidden>
+          <h3>Delivery Details</h3>
+          <div class="form-group">
+            <label for="cartAddress">Address</label>
+            <input type="text" id="cartAddress" placeholder="Street, apt, city">
+          </div>
+          <div class="form-group">
+            <label for="cartPhone">Phone</label>
+            <input type="tel" id="cartPhone" placeholder="(212) 555-0000">
+          </div>
+          <fieldset class="delivery-type">
+            <legend>Delivery type</legend>
+            <label class="radio-label">
+              <input type="radio" name="deliveryType" value="standard" checked>
+              <span>Standard — $4.99 <small>30–45 min</small></span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="deliveryType" value="express">
+              <span>Express — $7.99 <small>Under 25 min</small></span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="deliveryType" value="pickup">
+              <span>Pickup — Free</span>
+            </label>
+          </fieldset>
+          <div class="form-group">
+            <label for="promoCode">Promo code</label>
+            <div class="promo-row">
+              <input type="text" id="promoCode" placeholder="e.g. TWO32">
+              <button type="button" class="btn btn--ghost" id="applyPromo">Apply</button>
+            </div>
+            <span class="promo-msg" id="promoMsg"></span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="cart__footer" id="cartFooter" hidden>
+        <div class="cart__summary">
+          <div class="cart__row"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+          <div class="cart__row"><span>Delivery</span><span id="cartDeliveryFee">$0.00</span></div>
+          <div class="cart__row cart__row--discount" id="discountRow" hidden><span>Discount</span><span id="cartDiscount">-$0.00</span></div>
+          <div class="cart__row cart__row--total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+        </div>
+        <button class="btn btn--primary btn--full" id="checkoutBtn">Place Order</button>
+      </footer>
+    </div>
+  </aside>
+
+  <!-- Order Success Modal -->
+  <div class="modal" id="successModal" aria-hidden="true">
+    <div class="modal__overlay"></div>
+    <div class="modal__content">
+      <div class="modal__icon">✓</div>
+      <h2>Order placed!</h2>
+      <p id="successMessage">Your pizza is on its way. Estimated arrival in 35 minutes.</p>
+      <p class="modal__order-id">Order #<span id="orderId"></span></p>
+      <button class="btn btn--primary" id="successClose">Done</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/menu-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
